@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Vocabulario del despacho: mesa, papel, esfero y tres resaltadores.
+   El resaltador es el único color fuerte y siempre significa lo mismo: el estado de una cita. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-papel: #ffffff;
+  --color-mesa: #e6ebee;
+  --color-mesa-honda: #d5dde2;
+  --color-linea: #c3cdd4;
+  --color-tinta: #14213a;
+  --color-tinta-media: #4a5870;
+  --color-tapete: #16543f;
+  --color-tapete-hondo: #0e3d2d;
+  --color-verde: #b9efc0;
+  --color-verde-hondo: #17603a;
+  --color-amarillo: #ffe45c;
+  --color-amarillo-hondo: #6b5200;
+  --color-rosa: #ffb8c6;
+  --color-rosa-hondo: #9c1638;
+  --font-sans: var(--fuente-interfaz), system-ui, sans-serif;
+  --font-serif: var(--fuente-documento), Georgia, serif;
+}
+
+@layer base {
+  html { background: var(--color-mesa); color: var(--color-tinta); font-family: var(--font-sans); -webkit-text-size-adjust: 100%; }
+  body { min-height: 100dvh; line-height: 1.5; }
+  h1, h2, h3 { font-stretch: 112%; font-weight: 650; line-height: 1.15; letter-spacing: -0.012em; text-wrap: balance; }
+  button, summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-tinta); outline-offset: 2px; }
+  ::selection { background: var(--color-amarillo); color: var(--color-tinta); }
+}
+
+@layer components {
+  .boton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.5rem; padding: .45rem 1rem; border-radius: 5px; border: 1px solid var(--color-linea); background: var(--color-papel); font-weight: 560; font-size: .9375rem; line-height: 1.2; white-space: nowrap; }
+  .boton:hover:not(:disabled) { border-color: var(--color-tinta); }
+  .boton:disabled { opacity: .55; }
+  .boton-principal { background: var(--color-tapete); border-color: var(--color-tapete); color: var(--color-white); }
+  .boton-principal:hover:not(:disabled) { background: var(--color-tapete-hondo); border-color: var(--color-tapete-hondo); }
+  .boton-peligro { color: var(--color-rosa-hondo); }
+  .enlace { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .enlace:hover { text-decoration-thickness: 2px; }
+
+  .campo { display: grid; align-content: start; gap: .35rem; font-weight: 560; font-size: .9375rem; }
+  .campo > small { font-weight: 400; color: var(--color-tinta-media); font-size: .8125rem; }
+  .entrada { width: 100%; min-height: 2.6rem; padding: .5rem .7rem; border: 1px solid #8593a3; border-radius: 5px; background: var(--color-papel); font-weight: 400; font-size: 1rem; color: var(--color-tinta); }
+  .entrada::placeholder { color: #66748a; }
+  textarea.entrada { line-height: 1.5; resize: vertical; }
+
+  .papel { background: var(--color-papel); border-radius: 3px; }
+  .aviso { padding: .7rem .9rem; border-radius: 5px; background: var(--color-mesa); font-size: .9375rem; }
+  .aviso-error { background: var(--color-rosa); }
+  .aviso-atento { background: var(--color-amarillo); }
+
+  /* Resaltador: el trazo no llega al borde de la línea, como sobre papel. */
+  mark { color: inherit; padding: 0 .12em; background: linear-gradient(to bottom, transparent 12%, var(--trazo) 12% 90%, transparent 90%); border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  [data-tono="verde"] { --trazo: var(--color-verde); --hondo: var(--color-verde-hondo); }
+  [data-tono="amarillo"] { --trazo: var(--color-amarillo); --hondo: var(--color-amarillo-hondo); }
+  [data-tono="rosa"] { --trazo: var(--color-rosa); --hondo: var(--color-rosa-hondo); }
+  .sello { display: inline-block; padding: .1rem .45rem; border-radius: 3px; background: var(--trazo); font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+
+  .llamada { font-family: var(--font-sans); font-size: .72em; font-weight: 650; line-height: 1; padding: .16em .38em; margin-inline: .15em; border-radius: 3px; background: var(--color-mesa); color: var(--color-tinta); vertical-align: .22em; }
+  .llamada:hover, .llamada[aria-expanded="true"] { background: var(--color-tinta); color: var(--color-white); }
+
+  /* Texto jurídico: respuestas y documentos. */
+  .texto { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.62; max-width: 74ch; overflow-wrap: anywhere; }
+  .texto > * + * { margin-top: .85em; }
+  .texto :is(h1, h2, h3, h4) { font-family: var(--font-sans); margin-top: 1.5em; }
+  .texto > :first-child { margin-top: 0; }
+  .texto h1 { font-size: 1.4rem; } .texto h2 { font-size: 1.2rem; } .texto :is(h3, h4) { font-size: 1.05rem; font-weight: 650; }
+  .texto ul { list-style: disc; padding-left: 1.4em; } .texto ol { list-style: decimal; padding-left: 1.7em; }
+  .texto li + li { margin-top: .35em; }
+  .texto blockquote { padding-left: 1.1em; border-left: 3px solid var(--color-linea); }
+  .texto a { text-decoration: underline; text-underline-offset: 3px; }
+  .texto table { display: block; overflow-x: auto; font-family: var(--font-sans); font-size: .9rem; border-collapse: collapse; }
+  .texto :is(th, td) { border: 1px solid var(--color-linea); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  .documento { text-align: left; max-width: 70ch; margin-inline: auto; }
+  /* En un escrito, cada renglón del encabezado cuenta. */
+  .documento p { white-space: pre-line; }
+  .documento h1 { text-align: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trabajando::after { content: ""; display: inline-block; width: .5rem; height: 1em; margin-left: .3rem; vertical-align: -.15em; background: var(--color-amarillo); animation: parpadeo 1s steps(2) infinite; }
+  @keyframes parpadeo { 50% { opacity: .15; } }
+}
+@media print {
+  .no-imprimir { display: none !important; }
+  html { background: none; }
+}
